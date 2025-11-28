@@ -1,0 +1,73 @@
+﻿<Window x:Class="SukIva0202.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:SukIva0202"
+        mc:Ignorable="d"
+        Title="Партнёры" Height="450" Width="800" MinWidth="550" MinHeight="150" Icon="/Новые технологии.ico" FontFamily="Bahnschrift Light SemiCondensed" Background="#FFFFFF" Foreground="#BBDCFA">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="auto"/>
+        </Grid.RowDefinitions>
+        <ListBox Name="RequestListBox" d:ItemsSource="{d:SampleData ItemCount=5}" MouseDoubleClick="RequestListBox_MouseDoubleClick">
+            <ListBox.ItemContainerStyle>
+                <Style TargetType="ListBoxItem">
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                    <Setter Property="Background" Value="#BBDCFA"/>
+                </Style>
+            </ListBox.ItemContainerStyle>
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Border BorderBrush="Black" BorderThickness="1" Padding="10">
+                        <StackPanel>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="auto"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Orientation="Vertical">
+
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="{Binding TypePartner.Name}" FontSize="16"/>
+                                        <TextBlock Text=" | " FontSize="16"/>
+                                        <TextBlock Text="{Binding Name}" FontSize="16"/>
+                                    </StackPanel>
+                                    <TextBlock Text="{Binding Adress.VAdress}"/>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="+ 7 "/>
+                                        <TextBlock Text="{Binding Phone}"/>
+                                    </StackPanel>
+                                    
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="Рейтинг: "/>
+                                        <TextBlock Text="{Binding Rating}"/>
+                                    </StackPanel>
+                                </StackPanel>
+                                <TextBlock Grid.Column="1" Text="{Binding Cost, StringFormat=N2}" FontSize="16"/>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+        <Grid Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <Button Grid.Column="0" 
+            Content="Создать партнёра" 
+            Background="#0C4882" 
+            Foreground="White" 
+            Margin="2" 
+            Click="Button_Click"/>
+
+            <Button Grid.Column="1" 
+            Content="Рассчитать" 
+            Margin="2" Click="Button_Click_1"/>
+        </Grid>
+    </Grid>
+</Window>
